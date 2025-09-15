@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Information</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffeecd;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #ff8800;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #eee;
+      border-radius: 5px;
+      margin: 10px 0 20px;
+    }
+    .progress {
+      width: 70%; /* adjust if you want */
+      height: 100%;
+      background: #ff8800;
+      border-radius: 5px;
+    }
+    .result-box {
+      background: #fff8f0;
+      border-left: 5px solid orange;
+      padding: 15px;
+      margin: 20px 0; /* 👈 add more space between each box */
+      border-radius: 6px;
+    }
+    .tracking {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .tracking b {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🚚 Enter Your Tracking Code</h2>
+    <p>📍 <b>Location:</b> 2605 13th street, Garden City</p>
+
+    <div class="progress-bar">
+      <div class="progress"></div>
+    </div>
+
+    <div class="result-box">
+      💰 <b>Delivery Fee:</b> $10 pending before we can complete the delivery
+    </div>
+
+    <div class="result-box">
+      ⏰ <b>Maturity Date:</b> <span id="countdown"></span>
+    </div>
+
+    <div class="tracking">Tracking ID: <b id="trackingId"></b></div>
+  </div>
+
+  <script>
+    // Set deadline to 48 hours from now
+    const deadline = new Date().getTime() + (48 * 60 * 60 * 1000);
+
+    const countdownElement = document.getElementById("countdown");
+
+    const timer = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = deadline - now;
+
+      if (distance <= 0) {
+        clearInterval(timer);
+        countdownElement.innerHTML = "Expired";
+      } else {
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownElement.innerHTML = hours + "h " + minutes + "m " + seconds + "s";
+      }
+    }, 1000);
+
+    // Get tracking ID from URL query
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    if (code) {
+      document.getElementById("trackingId").textContent = code;
+    } else {
+      document.getElementById("trackingId").textContent = "Not Provided";
+    }
+  </script>
+</body>
+</html>

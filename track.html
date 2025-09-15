@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Tracking Code</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #FFF5E1;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #FF8C00;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    .btn {
+      background-color: #FFA500;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .btn:hover {
+      background-color: #FF7F00;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚚 Enter Your Tracking Code</h1>
+  <form onsubmit="goToResult(event)">
+    <input type="text" id="code" placeholder="Enter tracking code" required>
+    <br>
+    <button class="btn" type="submit">Submit</button>
+  </form>
+
+  <script>
+    function goToResult(event) {
+      event.preventDefault();
+      const code = document.getElementById("code").value;
+      window.location.href = `result.html?code=${code}`;
+    }
+  </script>
+</body>
+</html>
